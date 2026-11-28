@@ -32,7 +32,8 @@ export class PapersComponent implements OnInit {
           name: 'GitHub',
           url: 'https://github.com/BenjaminGuzman/bsort',
           iconType: 'img',
-          icon: '/assets/img/tech/github-light.webp'
+          icon: '/assets/img/tech/github-light.webp',
+          iconClass: 'invert dark:invert-0'
         }
       ]
     }

@@ -2,8 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
 import { NavService } from './nav/nav.service';
-import { SupabaseService } from './supabase.service';
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 
 // Mock components to satisfy Angular's view children and template parsing
 @Component({ selector: 'app-nav', template: '' })
@@ -34,11 +33,8 @@ class MockMatrixAnimationComponent {}
 
 describe('AppComponent', () => {
   beforeEach(async () => {
+    sessionStorage.removeItem(AppComponent.MATRIX_SHOWN_KEY);
     const navServiceSpy = jasmine.createSpyObj('NavService', ['setActiveFragment']);
-    const supabaseServiceSpy = jasmine.createSpyObj('SupabaseService', ['isCacheHealthy']);
-    
-    // Default mock behavior
-    supabaseServiceSpy.isCacheHealthy.and.returnValue(true);
 
     await TestBed.configureTestingModule({
       imports: [
@@ -56,10 +52,13 @@ describe('AppComponent', () => {
         MockMatrixAnimationComponent
       ],
       providers: [
-        { provide: NavService, useValue: navServiceSpy },
-        { provide: SupabaseService, useValue: supabaseServiceSpy }
+        { provide: NavService, useValue: navServiceSpy }
       ]
     }).compileComponents();
+  });
+
+  afterEach(() => {
+    sessionStorage.removeItem(AppComponent.MATRIX_SHOWN_KEY);
   });
 
   it('should create the app', () => {
@@ -68,10 +67,40 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render benjamin guzman name', () => {
+  it('should show matrix animation on first visit and record it in sessionStorage', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+    expect(app.showMatrixOnInit).toBeTrue();
+    expect(sessionStorage.getItem(AppComponent.MATRIX_SHOWN_KEY)).toBe('true');
+  });
+
+  it('should skip matrix animation on subsequent visits in the same session and show projects immediately', () => {
+    sessionStorage.setItem(AppComponent.MATRIX_SHOWN_KEY, 'true');
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.componentInstance;
+    const showProjectsSpy = spyOn(app.portfolio, 'showProjects');
+
+    fixture.detectChanges();
+
+    expect(app.showMatrixOnInit).toBeFalse();
+    expect(showProjectsSpy).toHaveBeenCalled();
+  });
+
+  it('should notify portfolio when matrix animation ends', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const app = fixture.componentInstance;
+    const showProjectsSpy = spyOn(app.portfolio, 'showProjects');
+    app.onMatrixAnimationEnd();
+    expect(showProjectsSpy).toHaveBeenCalled();
+  });
+
+  it('should render benjamin guzman name and accessible scroll button', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('h1')?.textContent).toContain('Benjamín Guzmán');
+    expect(compiled.querySelector('main button')?.getAttribute('aria-label')).toBe('Scroll to portfolio');
   });
 });

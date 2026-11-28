@@ -37,14 +37,12 @@
   <!-- Technology stack -->
   <div class="flex flex-wrap items-center justify-center gap-2 my-1 flex-grow">
     <a *ngFor="let tech of projectData.techStack" [attr.href]="tech.url || null" [attr.target]="tech.url ? '_blank' : null" [attr.rel]="tech.url ? 'noopener' : null">
-      <i *ngIf="tech.iconType === 'class'" class="{{tech.icon}} text-2xl"></i>
-      <img *ngIf="tech.iconType === 'img'"
-           src="{{tech.icon}}"
-           alt="{{tech.name}}"
-           title="{{tech.name}}"
-           class="max-w-6 w-6"
-           width="24"
-           height="24"/>
+      <app-tech-icon [icon]="tech.icon"
+                     [iconType]="tech.iconType"
+                     [label]="tech.name"
+                     [iconClass]="tech.iconClass || ''"
+                     size="sm">
+      </app-tech-icon>
     </a>
   </div>
 
@@ -56,16 +54,13 @@
   <!-- links -->
   <div class="flex flex-wrap items-center justify-center gap-2">
     <a *ngFor="let link of projectData.links" href="{{link.url}}" title="{{link.name}}" target="_blank" rel="noopener">
-      <img *ngIf="link.iconType === 'img'"
-           src="{{link.icon}}"
-           alt="{{link.name}}"
-           title="{{link.name}}"
-           class="max-w-6 w-6"
-           width="24"
-           height="24"/>
-      <i *ngIf="link.iconType === 'class'" class="{{link.icon}} text-2xl"></i>
-      <span *ngIf="link.iconType === 'material-icon'" class="material-icons text-2xl">{{link.icon}}</span>
-      <span *ngIf="!link.icon" title="{{link.name}}" class="text-blue-600 underline">{{link.name}}</span>
+      <app-tech-icon [icon]="link.icon"
+                     [iconType]="link.iconType"
+                     [label]="link.name"
+                     [iconClass]="link.iconClass || ''"
+                     size="sm"
+                     [showFallbackText]="true">
+      </app-tech-icon>
     </a>
   </div>
 

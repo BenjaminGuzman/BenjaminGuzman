@@ -1,0 +1,19 @@
+<img *ngIf="icon && iconType === 'img'"
+     [src]="icon"
+     [alt]="label"
+     [title]="label"
+     [class]="imgClasses"
+     [attr.width]="pixelSize"
+     [attr.height]="pixelSize"/>
+<i *ngIf="icon && iconType === 'class'"
+   [class]="classIconClasses"
+   [attr.title]="label || null"
+   [attr.aria-label]="label || null"
+   role="img"></i>
+<span *ngIf="icon && iconType === 'material-icon'"
+      [class]="materialIconClasses"
+      [attr.title]="label || null"
+      aria-hidden="true">{{icon}}</span>
+<span *ngIf="!icon && showFallbackText"
+      [title]="label"
+      class="text-blue-600 underline {{iconClass}}">{{label}}</span>

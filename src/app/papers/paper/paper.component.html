@@ -26,16 +26,13 @@
   <!-- Links -->
   <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
     <a *ngFor="let link of paperData.links" [href]="link.url" [title]="link.name" target="_blank" rel="noopener">
-      <img *ngIf="link.iconType === 'img'"
-           ngSrc="{{link.icon}}"
-           [alt]="link.name"
-           [title]="link.name"
-           class="max-w-6 w-6 hover:scale-110 transition-transform"
-           width="24"
-           height="24"/>
-      <i *ngIf="link.iconType === 'class'" class="{{link.icon}} text-2xl hover:scale-110 transition-transform"></i>
-      <span *ngIf="link.iconType === 'material-icon'" class="material-icons text-2xl hover:scale-110 transition-transform">{{link.icon}}</span>
-      <span *ngIf="!link.icon" [title]="link.name" class="text-blue-600 underline hover:scale-110 transition-transform">{{link.name}}</span>
+      <app-tech-icon [icon]="link.icon"
+                     [iconType]="link.iconType"
+                     [label]="link.name"
+                     [iconClass]="((link.iconClass || '') + ' hover:scale-110 transition-transform').trim()"
+                     size="sm"
+                     [showFallbackText]="true">
+      </app-tech-icon>
     </a>
   </div>
 </div>

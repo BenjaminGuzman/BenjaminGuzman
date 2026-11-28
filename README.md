@@ -28,7 +28,10 @@ I'm more of a **tool-agnostic problem solver** than a framework implementer or c
 <p align="left">
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" title="C++" alt="C++" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" title="C" alt="C" width="30" height="30"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" title="Express" alt="Express" width="30" height="30"/>
+<img src="src/assets/img/tech/zephyr.svg" title="ZephyrRTOS" alt="ZephyrRTOS" width="30" height="30"/>
+<img src="src/assets/img/tech/yocto.svg" title="Yocto" alt="Yocto" width="30" height="30"/>
+<img src="src/assets/img/tech/llvm.webp" title="LLVM" alt="LLVM" width="30" height="30"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg" title="Go" alt="Go" width="30" height="30"/>
 <img src="src/assets/img/tech/fedora.webp" title="Fedora" alt="Fedora" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gentoo/gentoo-plain.svg" title="Gentoo" alt="Gentoo" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/centos/centos-original.svg" title="CentOS" alt="CentOS" width="30" height="30"/>
@@ -37,12 +40,10 @@ I'm more of a **tool-agnostic problem solver** than a framework implementer or c
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" title="PostgreSQL" alt="PostgreSQL" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" title="Java" alt="Java" width="30" height="30"/> 
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg" title="NestJS" alt="NestJS" width="30" height="30"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" title="git" alt="git" width="30" height="30"/> 
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg" title="GraphQL" alt="GraphQL" width="30" height="30"/> 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" title="JavaScript" alt="JavaScript" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" title="TypeScript" alt="TypeScript" width="30" height="30"/>
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain.svg" title="AWS" alt="AWS" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" title="MongoDB" alt="MongoDB" width="30" height="30"/>
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" title="MySQL" alt="MySQL" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" title="Redis" alt="Redis" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grpc/grpc-original.svg"  title="gRPC" alt="gRPC" width="30" height="30"/>
 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" title="Python" alt="Python" width="30" height="30"/>
@@ -83,23 +84,9 @@ I'm more of a **tool-agnostic problem solver** than a framework implementer or c
   <img src="https://upload.wikimedia.org/wikipedia/commons/0/06/ORCID_iD.svg" alt="ORCID" title="ORCID" width="30">
 </a>
 
-<a href="https://stackexchange.com/users/10857896/benjam%c3%adn-guzm%c3%a1n" target="_blank" rel="noopener">
-  <img src="src/assets/img/tech/se.svg" alt="Stack Exchange" title="Stack Exchange" width="30">
+<!-- YouTube -->
+<a href="https://youtube.com/@benjamin.guzman" target="_blank" rel="noopener">
+  <img src="src/assets/img/tech/youtube.webp" alt="YouTube" title="YouTube" width="30">
 </a>
 
-<!-- HackerRank -->
-<a href="https://www.hackerrank.com/guzmanbenjamin" target="_blank" rel="noopener">
-  <img src="src/assets/img/tech/hackerrank.webp" alt="HackerRank" title="HackerRank" width="30">
-</a>
-
-<!-- Leetcode -->
-<a href="https://leetcode.com/benjaminguzman/" target="_blank" rel="noopener">
-  <img src="src/assets/img/tech/leetcode.webp" alt="Leetcode" title="Leetcode" class="w-8 hover:scale-125 transition-transform" width="32" height="32">
-</a>
-
-<!-- Platzi -->
-<a href="https://platzi.com/p/BenjaminGuzman" target="_blank" rel="noopener">
-  <img src="src/assets/img/tech/platzi.webp" alt="Platzi" title="Platzi" width="30">
-</a>
-
-[//]: # (Thanks for reading till the end, now you can marvel at my sorting algorithm. TODO insert link)
+[//]: # (Thanks for reading till the end, now you can marvel at my sorting algorithm: https://github.com/BenjaminGuzman/bsort)

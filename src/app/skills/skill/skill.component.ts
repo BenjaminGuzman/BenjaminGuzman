@@ -14,6 +14,9 @@ export class SkillComponent implements OnInit {
   public iconType: 'class' | 'img' | 'material-icon' = 'class';
 
   @Input()
+  public iconClass: string = '';
+
+  @Input()
   public title: string = "";
 
   constructor() { }

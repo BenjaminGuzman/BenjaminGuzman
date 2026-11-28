@@ -8,11 +8,16 @@
     <div class="hidden lg:block">
       <ng-container *ngTemplateOutlet="navRef"></ng-container>
     </div>
-    <button [title]="isDarkModeEnabled() ? 'Experimental!' : ''" (click)="toggleDarkMode()">
-      <span class="material-icons material-icons-outlined">{{nextColorModeIcon}}</span>
+    <button [title]="isDarkModeEnabled() ? 'Experimental!' : ''"
+            [attr.aria-label]="isDarkModeEnabled() ? 'Switch to light mode' : 'Switch to dark mode'"
+            (click)="toggleDarkMode()">
+      <span class="material-icons material-icons-outlined" aria-hidden="true">{{nextColorModeIcon}}</span>
     </button>
-    <button class="block lg:hidden" (click)="toggleNavMenu()"> <!-- menu button for small screens -->
-      <span class="material-icons material-icons-outlined">{{nextMenuStateIcon}}</span>
+    <button class="block lg:hidden"
+            [attr.aria-label]="isNavShown ? 'Close navigation menu' : 'Open navigation menu'"
+            [attr.aria-expanded]="isNavShown"
+            (click)="toggleNavMenu()"> <!-- menu button for small screens -->
+      <span class="material-icons material-icons-outlined" aria-hidden="true">{{nextMenuStateIcon}}</span>
     </button>
   </div>
 </header>

@@ -3,6 +3,8 @@ import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import {ProjectComponent} from './project.component';
+import {IconType} from './Technology';
+import {TechIconComponent} from '../../shared/tech-icon/tech-icon.component';
 
 describe('ProjectComponent', () => {
   let component: ProjectComponent;
@@ -11,7 +13,7 @@ describe('ProjectComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ NoopAnimationsModule ],
-      declarations: [ ProjectComponent ],
+      declarations: [ ProjectComponent, TechIconComponent ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();
@@ -42,5 +44,35 @@ describe('ProjectComponent', () => {
     component.animationChangedAt = new Date(new Date().getTime() - 1000);
     component.toggleDescriptionAnimation();
     expect(component.descriptionAnimationState).toBe('closed');
+  });
+
+  it('should render tech iconClass when provided and omit extra classes when absent', () => {
+    const localFixture = TestBed.createComponent(ProjectComponent);
+    const localComponent = localFixture.componentInstance;
+    localComponent.projectData = {
+      name: 'lox',
+      imgUrls: [],
+      techStack: [
+        { name: 'C++', icon: '/assets/img/tech/c++.webp', iconType: IconType.img },
+        { name: 'LLVM', icon: '/assets/img/tech/llvm.svg', iconType: IconType.img, iconClass: 'invert dark:invert-0' }
+      ],
+      tags: [],
+      links: [],
+      description: '',
+      skills: '',
+      years: '2026'
+    };
+    localFixture.detectChanges();
+
+    const cppImg: HTMLImageElement | null = localFixture.nativeElement.querySelector('img[alt="C++"]');
+    const llvmImg: HTMLImageElement | null = localFixture.nativeElement.querySelector('img[alt="LLVM"]');
+
+    expect(cppImg).toBeTruthy();
+    expect(cppImg!.classList.contains('invert')).toBeFalse();
+    expect(cppImg!.classList.contains('dark:invert-0')).toBeFalse();
+
+    expect(llvmImg).toBeTruthy();
+    expect(llvmImg!.classList.contains('invert')).toBeTrue();
+    expect(llvmImg!.classList.contains('dark:invert-0')).toBeTrue();
   });
 });

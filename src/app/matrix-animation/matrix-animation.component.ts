@@ -53,12 +53,12 @@ export class MatrixAnimationComponent implements OnInit, AfterViewInit, OnDestro
   /**
    * Number of iterations to be made to complete the animation
    */
-  private readonly nFrames: number = 60;
+  private readonly nFrames: number = 50;
 
   /**
    * Refresh rate of the canvas (in millis)
    */
-  private readonly refreshRate: number = 80;
+  private readonly refreshRate: number = 60;
 
   private msg: string = "Loading...";
   private msgLenPx: number = 0;

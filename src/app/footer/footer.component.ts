@@ -22,7 +22,7 @@ export class FooterComponent implements OnInit {
   public controlBounds: ControlConfig = {
     name: {
       minLength: 3,
-      maxLength: 20
+      maxLength: 100
     },
     subject: {
       minLength: 5,
@@ -30,7 +30,7 @@ export class FooterComponent implements OnInit {
     },
     message: {
       minLength: 5,
-      maxLength: 100
+      maxLength: 2000
     }
   };
 

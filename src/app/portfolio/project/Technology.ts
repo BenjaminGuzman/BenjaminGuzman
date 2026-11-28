@@ -10,6 +10,7 @@ export interface Technology {
   url?: string;
   icon: string;
   iconType: IconType;
+  iconClass?: string;
 }
 
 /*

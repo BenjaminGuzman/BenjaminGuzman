@@ -29,7 +29,6 @@
     "@angular/router": "^14.2.12",
     "@cypress/schematic": "^1.0.0",
     "@nguniversal/express-engine": "^14.2.3",
-    "@supabase/supabase-js": "^1.35.7",
     "express": "^4.15.2",
     "rxjs": "7.5.2",
     "swiper": "^8.0.3",

@@ -8,10 +8,8 @@ import {
   PLATFORM_ID,
   ViewChild
 } from '@angular/core';
-import {PostgrestError} from "@supabase/supabase-js";
 import {FragmentId, NavService} from "./nav/nav.service";
 import {isPlatformBrowser} from "@angular/common";
-import {SupabaseService} from "./supabase.service";
 import {PortfolioComponent} from "./portfolio/portfolio.component";
 
 @Component({
@@ -42,6 +40,8 @@ export class AppComponent implements OnInit, AfterViewInit {
   @ViewChild('footer', {read: ElementRef})
   public footerEl: ElementRef = null as unknown as ElementRef;
 
+  public static readonly MATRIX_SHOWN_KEY: string = 'matrixAnimationShown';
+
   public showMatrixOnInit: boolean = true;
 
   private sections: {elem: ElementRef, fragment: FragmentId}[] = [];
@@ -55,16 +55,27 @@ export class AppComponent implements OnInit, AfterViewInit {
 
   constructor(
     private navService: NavService,
-    private supabaseService: SupabaseService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
   }
 
   ngOnInit() {
-    this.showMatrixOnInit = !this.supabaseService.isCacheHealthy();
+    if (!isPlatformBrowser(this.platformId)) {
+      return;
+    }
 
-    if (!this.showMatrixOnInit)
-      this.onMatrixAnimationEnd();
+    try {
+      const alreadyShown = sessionStorage.getItem(AppComponent.MATRIX_SHOWN_KEY) === 'true';
+      if (alreadyShown) {
+        this.showMatrixOnInit = false;
+        this.onMatrixAnimationEnd();
+      } else {
+        this.showMatrixOnInit = true;
+        sessionStorage.setItem(AppComponent.MATRIX_SHOWN_KEY, 'true');
+      }
+    } catch {
+      this.showMatrixOnInit = true;
+    }
   }
 
   ngAfterViewInit(): void {
@@ -103,15 +114,6 @@ export class AppComponent implements OnInit, AfterViewInit {
         break;
       }
     }
-  }
-
-  public static handleNetworkError(
-    e: Error | PostgrestError,
-    title: string = "Error while fetching data",
-    msg: string = "Check your network connection or allow fetching data from external sources"
-  ) {
-    alert(`${title}:${msg}`);
-    console.error(e);
   }
 
   public onMatrixAnimationEnd() {

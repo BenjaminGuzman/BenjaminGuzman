@@ -22,4 +22,9 @@ describe('MatrixAnimationComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should configure animation duration to ~3000ms', () => {
+    const durationMs = (component as any).nFrames * (component as any).refreshRate;
+    expect(durationMs).toBe(3000);
+  });
 });

@@ -10,7 +10,7 @@
     <app-social-media></app-social-media>
 
     <p class="text-lg md:text-xl mt-6 font-medium text-center">Email</p>
-    <p class="font-medium">bg@benjaminguzman.dev</p>
+    <p class="font-medium">bg@bguzman.dev</p>
     <a href="/assets/gpg.pub.asc" title="GPG Key" download="BenjaminGuzman.pub.asc">
       <img ngSrc="/assets/img/tech/gnupg.webp" alt="GPG Key" class="w-8 hover:scale-125 transition-transform" height="64" width="64"/>
    </a>
@@ -28,7 +28,7 @@
       <div class="flex flex-col form-field">
         <label for="name" class="text-color-dim">Name<sup>*</sup></label>
         <div class="input-form-wrapper">
-          <input type="text" id="name" [formControl]="formControls.name" name="name" class="input-form" required placeholder="Irene Adler">
+          <input type="text" id="name" [formControl]="formControls.name" name="name" class="input-form" required [attr.maxlength]="controlBounds.name.maxLength" placeholder="Irene Adler">
         </div>
         <p class="text-xs sm:text-sm font-medium text-red-600 py-1 px-0.5" *ngIf="formControls.name.invalid">{{getErrorMsg(formControls.name, 'name')}}</p>
       </div>
@@ -55,7 +55,7 @@
       <div class="flex flex-col form-field">
         <label for="message" class="text-color-dim">Message<sup>*</sup></label>
         <div class="input-form-wrapper">
-          <textarea id="message" [formControl]="formControls.message" name="message" class="input-form" required placeholder="Hi, I saw your webpage and..."></textarea>
+          <textarea id="message" [formControl]="formControls.message" name="message" class="input-form" required [attr.maxlength]="controlBounds.message.maxLength" placeholder="Hi, I saw your webpage and..."></textarea>
         </div>
         <p class="text-xs sm:text-sm font-medium text-red-600 py-1 px-0.5" *ngIf="formControls.message.invalid">{{getErrorMsg(formControls.message, 'message')}}</p>
       </div>

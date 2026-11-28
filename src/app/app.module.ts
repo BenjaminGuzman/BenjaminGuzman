@@ -16,11 +16,11 @@ import {DataBackgroundDirective} from './data-background.directive';
 import {SkillsComponent} from './skills/skills.component';
 import {SkillComponent} from './skills/skill/skill.component';
 import {ReactiveFormsModule} from "@angular/forms";
-import {AboutExtraComponent} from './about-extra/about-extra.component';
 import {MatrixAnimationComponent} from './matrix-animation/matrix-animation.component';
 import {NgOptimizedImage} from "@angular/common";
 import {PapersComponent} from './papers/papers.component';
 import {PaperComponent} from './papers/paper/paper.component';
+import {TechIconComponent} from './shared/tech-icon/tech-icon.component';
 
 SwiperCore.use([Navigation, Lazy]);
 
@@ -39,7 +39,7 @@ import {ExperienceComponent} from './experience/experience.component';
     SkillComponent,
     PapersComponent,
     PaperComponent,
-    AboutExtraComponent,
+    TechIconComponent,
     MatrixAnimationComponent,
     ExperienceComponent
   ],
