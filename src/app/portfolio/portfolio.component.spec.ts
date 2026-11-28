@@ -7,6 +7,7 @@ import {PortfolioComponent} from './portfolio.component';
 import {ProjectComponent} from './project/project.component';
 import {DataBackgroundDirective} from '../data-background.directive';
 import {TechIconComponent} from '../shared/tech-icon/tech-icon.component';
+import {TranslatePipe} from '../i18n/translate.pipe';
 
 describe('PortfolioComponent', () => {
   let component: PortfolioComponent;
@@ -15,7 +16,7 @@ describe('PortfolioComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ NoopAnimationsModule, SwiperModule ],
-      declarations: [ PortfolioComponent, ProjectComponent, TechIconComponent, DataBackgroundDirective ],
+      declarations: [ PortfolioComponent, ProjectComponent, TechIconComponent, DataBackgroundDirective, TranslatePipe ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();

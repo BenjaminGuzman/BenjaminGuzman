@@ -68,9 +68,9 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
           name: 'bsort',
           imgUrls: ['/assets/img/bsort/branch_misses.webp', '/assets/img/bsort/cache.webp', '/assets/img/bsort/conclusion.webp', '/assets/img/bsort/cycles.webp', '/assets/img/bsort/floating-point-tracing.webp'],
           techStack: [{ name: 'C++', icon: '/assets/img/tech/c++.webp', iconType: 'img' as any }],
-          links: [{ name: 'Paper', url: 'https://doi.org/10.48550/arXiv.2603.08929', icon: '/assets/img/tech/doi.svg', iconType: 'img' as any }, { name: 'GitHub', url: 'https://github.com/BenjaminGuzman/bsort', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Non-comparison-based sorting algorithm for integers and floating-point values with O(wn) run-time asymptotic behavior and O(w) auxiliary space',
-          tags: ['Algorithms', 'Research', 'High performance', 'Profiling'],
+          links: [{ name: 'portfolio.link.paper', url: 'https://doi.org/10.48550/arXiv.2603.08929', icon: '/assets/img/tech/doi.svg', iconType: 'img' as any }, { name: 'GitHub', url: 'https://github.com/BenjaminGuzman/bsort', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
+          description: 'portfolio.projects.bsort.desc',
+          tags: ['portfolio.tag.algorithms', 'portfolio.tag.research', 'portfolio.tag.highPerformance', 'portfolio.tag.profiling'],
           skills: 'C++, algorithms, academic research & writing, profiling',
           years: '2020 - 2026'
         },
@@ -82,8 +82,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'LLVM', icon: '/assets/img/tech/llvm.webp', iconType: 'img' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/lox', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Interpreter and compiler for the Lox programming language written in C++ and LLVM',
-          tags: ['Compilers', 'Interpreters', 'Language theory'],
+          description: 'portfolio.projects.lox.desc',
+          tags: ['portfolio.tag.compilers', 'portfolio.tag.interpreters', 'portfolio.tag.languageTheory'],
           skills: 'C++, language theory, compilers, interpreters',
           years: '2026'
         },
@@ -96,8 +96,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'Graphviz', icon: '/assets/img/tech/graphviz.webp', iconType: 'img' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/docker/compose/pull/10376', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Original author of docker compose viz subcommand useful to generate a visual representation of services\' dependency/interaction graph.',
-          tags: ['Docker', 'Tooling', 'Open source'],
+          description: 'portfolio.projects.dockerViz.desc',
+          tags: ['portfolio.tag.docker', 'portfolio.tag.tooling', 'portfolio.tag.openSource'],
           skills: 'Go, Docker, Open source contribution',
           years: '2023'
         },
@@ -114,8 +114,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'GitHub', url: 'https://github.com/BenjaminGuzman/login-monitor', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' },
             { name: 'Medium', url: 'https://blog.devgenius.io/monitoring-logins-to-a-server-4cbd1515a4b9', icon: '/assets/img/tech/medium.webp', iconType: 'img' as any }
           ],
-          description: 'Tool to monitor logins to a Linux computer and send email alerts.',
-          tags: ['Security', 'Linux', 'Monitoring', 'Tooling'],
+          description: 'portfolio.projects.loginMonitor.desc',
+          tags: ['portfolio.tag.security', 'portfolio.tag.linux', 'portfolio.tag.monitoring', 'portfolio.tag.tooling'],
           skills: 'Go',
           years: '2022'
         },
@@ -128,10 +128,10 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'Gentoo', icon: '/assets/img/tech/gentoo.svg', iconType: 'img' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/gentoo-utils', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Set of Bash and Go utilities to automate Gentoo Linux configuration and package management tasks.',
-          tags: ['Linux', 'Automation', 'System administration'],
+          description: 'portfolio.projects.gentooUtils.desc',
+          tags: ['portfolio.tag.linux', 'portfolio.tag.automation', 'portfolio.tag.sysadmin'],
           skills: 'Bash, OS',
-          years: '2023 - Present'
+          years: 'portfolio.projects.gentooUtils.years'
         },
         {
           name: 'SpineWare',
@@ -142,8 +142,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'OpenCV', icon: '/assets/img/tech/opencv.svg', iconType: 'img' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/SpineWare', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Desktop application to take care of your health while using the computer by monitoring your posture with computer vision (OpenCV) and reminding you to take breaks.',
-          tags: ['Computer Vision', 'Desktop app'],
+          description: 'portfolio.projects.spineware.desc',
+          tags: ['portfolio.tag.computerVision', 'portfolio.tag.desktopApp'],
           skills: 'Java',
           years: '2020'
         },
@@ -156,8 +156,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'Bash', icon: 'devicon-bash-plain', iconType: 'class' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/microstart', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'CLI utility to run processes in parallel with a start-up order. Useful when working with microservices with dependencies on each other.',
-          tags: ['CLI', 'Microservices', 'Tooling', 'Concurrency'],
+          description: 'portfolio.projects.microstart.desc',
+          tags: ['portfolio.tag.cli', 'portfolio.tag.microservices', 'portfolio.tag.tooling', 'portfolio.tag.concurrency'],
           skills: 'Java',
           years: '2023 - 2024'
         },
@@ -166,8 +166,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
           imgUrls: ['/assets/img/GQLFedUtils/0.webp', '/assets/img/GQLFedUtils/1.webp', '/assets/img/GQLFedUtils/2.webp'],
           techStack: [{ name: 'Java', icon: 'devicon-java-plain colored', iconType: 'class' as any }],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/GQLFedUtils', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'GraphQL federation utilities to purge schemas via annotations and transpile the schema to Graphviz dot code.',
-          tags: ['GraphQL', 'Backend tooling'],
+          description: 'portfolio.projects.gqlFedUtils.desc',
+          tags: ['portfolio.tag.graphql', 'portfolio.tag.backendTooling'],
           skills: 'Java',
           years: '2023 - 2024'
         },
@@ -184,8 +184,8 @@ export class PortfolioComponent implements OnInit, AfterViewInit, OnDestroy {
             { name: 'Nginx', icon: 'devicon-nginx-original colored', iconType: 'class' as any }
           ],
           links: [{ name: 'GitHub', url: 'https://github.com/BenjaminGuzman/supermock', icon: '/assets/img/tech/github-light.webp', iconType: 'img' as any, iconClass: 'invert dark:invert-0' }],
-          description: 'Mock web application intended as a learning tool for QA testers (automation, performance, manual). Features a microservices backend and a Single Page Application frontend.',
-          tags: ['Web', 'Testing', 'Microservices', 'SPA', 'Automation'],
+          description: 'portfolio.projects.supermock.desc',
+          tags: ['portfolio.tag.web', 'portfolio.tag.testing', 'portfolio.tag.microservices', 'portfolio.tag.spa', 'portfolio.tag.automation'],
           skills: '',
           years: '2022'
         }

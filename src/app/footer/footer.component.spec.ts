@@ -4,18 +4,30 @@ import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { FooterComponent } from './footer.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
+import { LanguageSelectorComponent } from '../shared/language-selector/language-selector.component';
+import { I18nService } from '../i18n/i18n.service';
 
 describe('FooterComponent', () => {
   let component: FooterComponent;
   let fixture: ComponentFixture<FooterComponent>;
+  let i18n: I18nService;
 
   beforeEach(async () => {
+    localStorage.removeItem(I18nService.STORAGE_KEY);
     await TestBed.configureTestingModule({
       imports: [ HttpClientTestingModule, ReactiveFormsModule ],
-      declarations: [ FooterComponent ],
+      declarations: [ FooterComponent, TranslatePipe, LanguageSelectorComponent ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();
+    i18n = TestBed.inject(I18nService);
+    i18n.setLang('en');
+  });
+
+  afterEach(() => {
+    i18n.setLang('en');
+    localStorage.removeItem(I18nService.STORAGE_KEY);
   });
 
   beforeEach(() => {
@@ -54,5 +66,22 @@ describe('FooterComponent', () => {
 
     const messageInput = fixture.nativeElement.querySelector('#message') as HTMLTextAreaElement;
     expect(messageInput.getAttribute('maxlength')).toBe('2000');
+  });
+
+  it('should render language selector at the far right of the copyright bar and translate error messages', () => {
+    const copyrightBar = fixture.nativeElement.querySelector('footer + div') as HTMLElement;
+    expect(copyrightBar).toBeTruthy();
+    expect(copyrightBar.textContent).toContain('Copyright');
+    expect(copyrightBar.querySelector('app-language-selector')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('footer app-language-selector')).toBeNull();
+
+    i18n.setLang('de');
+    const nameControl = component.formControls.name;
+    nameControl.markAsDirty();
+    nameControl.setValue('a'.repeat(101));
+    expect(component.getErrorMsg(nameControl, 'name')).toBe('Maximale Länge ist 100');
+
+    i18n.setLang('es');
+    expect(component.getErrorMsg(nameControl, 'name')).toBe('La longitud máxima es 100');
   });
 });

@@ -5,6 +5,7 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import {ProjectComponent} from './project.component';
 import {IconType} from './Technology';
 import {TechIconComponent} from '../../shared/tech-icon/tech-icon.component';
+import {TranslatePipe} from '../../i18n/translate.pipe';
 
 describe('ProjectComponent', () => {
   let component: ProjectComponent;
@@ -13,7 +14,7 @@ describe('ProjectComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [ NoopAnimationsModule ],
-      declarations: [ ProjectComponent, TechIconComponent ],
+      declarations: [ ProjectComponent, TechIconComponent, TranslatePipe ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();

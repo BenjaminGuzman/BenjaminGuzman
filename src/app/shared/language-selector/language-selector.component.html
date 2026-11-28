@@ -1,0 +1,82 @@
+<div class="relative inline-flex items-center">
+  <button type="button"
+          class="group relative flex items-center justify-center gap-0.5 px-1.5 py-1 rounded border border-transparent hover:border-gray-500/40 focus:outline-none focus:ring-2 focus:ring-green-500 transition-all cursor-pointer"
+          [title]="currentOption.label"
+          [attr.aria-label]="('nav.selectLanguage' | t) + ': ' + currentOption.label"
+          aria-haspopup="listbox"
+          [attr.aria-expanded]="isOpen"
+          (click)="toggle()">
+    <ng-container *ngTemplateOutlet="flagIcon; context: {$implicit: currentOption.code}"></ng-container>
+    <span class="material-icons text-base leading-none text-color transition-transform duration-200"
+          [ngClass]="{'rotate-180': isOpen}"
+          aria-hidden="true">{{ dropUp ? 'expand_less' : 'expand_more' }}</span>
+    <span *ngIf="!isOpen"
+          role="tooltip"
+          class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute right-full mr-2 top-1/2 -translate-y-1/2 px-2 py-0.5 text-xs font-medium rounded whitespace-nowrap bg-gray-900 text-gray-100 dark:bg-gray-100 dark:text-gray-900 shadow-md z-50">
+      {{currentOption.label}}
+    </span>
+  </button>
+
+  <div *ngIf="isOpen"
+       role="listbox"
+       [attr.aria-label]="'nav.selectLanguage' | t"
+       [ngClass]="dropUp ? 'bottom-full mb-2' : 'top-full mt-2'"
+       class="absolute right-0 z-50 glass rounded border border-gray-400 dark:border-gray-700 shadow-lg p-1.5 flex flex-col gap-1.5">
+    <button *ngFor="let option of languages"
+            type="button"
+            role="option"
+            [attr.aria-selected]="option.code === currentLang"
+            [title]="option.label"
+            [attr.aria-label]="option.label"
+            [ngClass]="{'ring-2 ring-green-500': option.code === currentLang}"
+            class="group relative flex items-center justify-center p-1.5 rounded hover:bg-gray-400/30 dark:hover:bg-gray-700/60 transition-all cursor-pointer"
+            (click)="select(option.code)">
+      <ng-container *ngTemplateOutlet="flagIcon; context: {$implicit: option.code}"></ng-container>
+      <span role="tooltip"
+            class="pointer-events-none opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-150 absolute right-full mr-2 top-1/2 -translate-y-1/2 px-2 py-0.5 text-xs font-medium rounded whitespace-nowrap bg-gray-900 text-gray-100 dark:bg-gray-100 dark:text-gray-900 shadow-md z-50">
+        {{option.label}}
+      </span>
+    </button>
+  </div>
+</div>
+
+<ng-template #flagIcon let-code>
+  <ng-container [ngSwitch]="code">
+    <!-- USA -->
+    <svg *ngSwitchCase="'en'" viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shadow-sm block" aria-hidden="true">
+      <rect width="24" height="16" fill="#ffffff"/>
+      <rect y="0" width="24" height="1.23" fill="#B22234"/>
+      <rect y="2.46" width="24" height="1.23" fill="#B22234"/>
+      <rect y="4.92" width="24" height="1.23" fill="#B22234"/>
+      <rect y="7.38" width="24" height="1.23" fill="#B22234"/>
+      <rect y="9.85" width="24" height="1.23" fill="#B22234"/>
+      <rect y="12.31" width="24" height="1.23" fill="#B22234"/>
+      <rect y="14.77" width="24" height="1.23" fill="#B22234"/>
+      <rect width="10.2" height="8.62" fill="#3C3B6E"/>
+      <g fill="#ffffff">
+        <circle cx="1.8" cy="1.7" r="0.55"/><circle cx="4.0" cy="1.7" r="0.55"/><circle cx="6.2" cy="1.7" r="0.55"/><circle cx="8.4" cy="1.7" r="0.55"/>
+        <circle cx="2.9" cy="3.1" r="0.55"/><circle cx="5.1" cy="3.1" r="0.55"/><circle cx="7.3" cy="3.1" r="0.55"/>
+        <circle cx="1.8" cy="4.5" r="0.55"/><circle cx="4.0" cy="4.5" r="0.55"/><circle cx="6.2" cy="4.5" r="0.55"/><circle cx="8.4" cy="4.5" r="0.55"/>
+        <circle cx="2.9" cy="5.9" r="0.55"/><circle cx="5.1" cy="5.9" r="0.55"/><circle cx="7.3" cy="5.9" r="0.55"/>
+        <circle cx="1.8" cy="7.3" r="0.55"/><circle cx="4.0" cy="7.3" r="0.55"/><circle cx="6.2" cy="7.3" r="0.55"/><circle cx="8.4" cy="7.3" r="0.55"/>
+      </g>
+    </svg>
+
+    <!-- Germany (Deutsch) -->
+    <svg *ngSwitchCase="'de'" viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shadow-sm block" aria-hidden="true">
+      <rect y="0" width="24" height="5.34" fill="#000000"/>
+      <rect y="5.33" width="24" height="5.34" fill="#DD0000"/>
+      <rect y="10.66" width="24" height="5.34" fill="#FFCE00"/>
+    </svg>
+
+    <!-- Mexico (Español) -->
+    <svg *ngSwitchCase="'es'" viewBox="0 0 24 16" class="w-6 h-4 rounded-sm shadow-sm block" aria-hidden="true">
+      <rect x="0" width="8" height="16" fill="#006847"/>
+      <rect x="8" width="8" height="16" fill="#FFFFFF"/>
+      <rect x="16" width="8" height="16" fill="#CE1126"/>
+      <circle cx="12" cy="8.1" r="1.9" fill="#8B5A2B"/>
+      <path d="M10.4 9.5 Q12 10.9 13.6 9.5" fill="none" stroke="#006847" stroke-width="0.7" stroke-linecap="round"/>
+      <circle cx="12" cy="7.6" r="0.7" fill="#C99700"/>
+    </svg>
+  </ng-container>
+</ng-template>

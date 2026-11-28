@@ -20,7 +20,7 @@ export class PapersComponent implements OnInit {
       ],
       journal: 'arXiv',
       date: 'March 2026',
-      description: 'bsort is a non-comparison-based, linear-time, in-place (with respect to n) sorting algorithm capable of sorting signed/unsigned integers and floating-point values.',
+      description: 'papers.bsort.desc',
       links: [
         {
           name: 'DOI',

@@ -1,7 +1,7 @@
 import {ChangeDetectionStrategy, Component, Input} from '@angular/core';
 
 export type TechIconType = 'img' | 'class' | 'material-icon';
-export type TechIconSize = 'sm' | 'md' | 'lg';
+export type TechIconSize = 'xs' | 'sm' | 'md' | 'lg';
 
 @Component({
   selector: 'app-tech-icon',
@@ -34,6 +34,8 @@ export class TechIconComponent {
         return 48;
       case 'md':
         return 32;
+      case 'xs':
+        return 16;
       default:
         return 24;
     }
@@ -44,7 +46,9 @@ export class TechIconComponent {
       ? 'max-w-12 w-12 h-12 object-contain'
       : this.size === 'md'
         ? 'w-8 h-8 object-contain'
-        : 'max-w-6 w-6 h-6 object-contain';
+        : this.size === 'xs'
+          ? 'w-4 h-4 object-contain'
+          : 'max-w-6 w-6 h-6 object-contain';
     return `${sizeClasses} ${this.iconClass}`.trim();
   }
 
@@ -53,7 +57,9 @@ export class TechIconComponent {
       ? 'max-w-12 w-12 text-4xl'
       : this.size === 'md'
         ? 'w-8 text-3xl'
-        : 'text-2xl';
+        : this.size === 'xs'
+          ? 'text-base'
+          : 'text-2xl';
     return `${this.icon || ''} ${sizeClasses} ${this.iconClass}`.trim();
   }
 
@@ -62,7 +68,9 @@ export class TechIconComponent {
       ? 'w-12 max-w-12 text-4xl'
       : this.size === 'md'
         ? 'w-8 text-3xl'
-        : 'text-2xl';
+        : this.size === 'xs'
+          ? 'text-base'
+          : 'text-2xl';
     return `material-icons ${sizeClasses} ${this.iconClass}`.trim();
   }
 }

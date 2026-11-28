@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 import { PapersComponent } from './papers.component';
+import { TranslatePipe } from '../i18n/translate.pipe';
 
 describe('PapersComponent', () => {
   let component: PapersComponent;
@@ -9,7 +10,7 @@ describe('PapersComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PapersComponent ],
+      declarations: [ PapersComponent, TranslatePipe ],
       schemas: [CUSTOM_ELEMENTS_SCHEMA]
     })
     .compileComponents();

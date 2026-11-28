@@ -6,18 +6,18 @@
   </div>
 
   <div class="flex flex-col gap-2 items-center">
-    <p class="text-lg md:text-xl font-medium text-center">Social Media</p>
+    <p class="text-lg md:text-xl font-medium text-center">{{ 'footer.socialMedia' | t }}</p>
     <app-social-media></app-social-media>
 
-    <p class="text-lg md:text-xl mt-6 font-medium text-center">Email</p>
+    <p class="text-lg md:text-xl mt-6 font-medium text-center">{{ 'footer.email' | t }}</p>
     <p class="font-medium">bg@bguzman.dev</p>
-    <a href="/assets/gpg.pub.asc" title="GPG Key" download="BenjaminGuzman.pub.asc">
-      <img ngSrc="/assets/img/tech/gnupg.webp" alt="GPG Key" class="w-8 hover:scale-125 transition-transform" height="64" width="64"/>
+    <a href="/assets/gpg.pub.asc" [title]="'footer.gpgKey' | t" download="BenjaminGuzman.pub.asc">
+      <img ngSrc="/assets/img/tech/gnupg.webp" [alt]="'footer.gpgKey' | t" class="w-8 hover:scale-125 transition-transform" height="64" width="64"/>
    </a>
   </div>
 
   <div class="flex-grow max-w-xl">
-    <p class="text-lg md:text-xl font-medium text-center">Contact me</p>
+    <p class="text-lg md:text-xl font-medium text-center">{{ 'footer.contactMe' | t }}</p>
     <form class="flex flex-col gap-8"
           [formGroup]="formGroup"
           (ngSubmit)="onSubmit()"
@@ -26,7 +26,7 @@
           name="contact">
       <!-- Name -->
       <div class="flex flex-col form-field">
-        <label for="name" class="text-color-dim">Name<sup>*</sup></label>
+        <label for="name" class="text-color-dim">{{ 'footer.form.name' | t }}<sup>*</sup></label>
         <div class="input-form-wrapper">
           <input type="text" id="name" [formControl]="formControls.name" name="name" class="input-form" required [attr.maxlength]="controlBounds.name.maxLength" placeholder="Irene Adler">
         </div>
@@ -35,27 +35,27 @@
 
       <!-- Subject -->
       <div class="flex flex-col form-field">
-        <label for="subject" class="text-color-dim">Subject<sup>*</sup></label>
+        <label for="subject" class="text-color-dim">{{ 'footer.form.subject' | t }}<sup>*</sup></label>
         <div class="input-form-wrapper">
-          <input type="text" id="subject" [formControl]="formControls.subject" name="subject" class="input-form" required placeholder="I'd love to work together">
+          <input type="text" id="subject" [formControl]="formControls.subject" name="subject" class="input-form" required [placeholder]="'footer.form.subjectPlaceholder' | t">
         </div>
         <p class="text-xs sm:text-sm font-medium text-red-600 py-1 px-0.5" *ngIf="formControls.subject.invalid">{{getErrorMsg(formControls.subject, 'subject')}}</p>
       </div>
 
       <!-- Reply to -->
       <div class="flex flex-col form-field">
-        <label for="reply-to" class="text-color-dim">Reply to</label>
+        <label for="reply-to" class="text-color-dim">{{ 'footer.form.replyTo' | t }}</label>
         <div class="input-form-wrapper">
-          <input type="email" id="reply-to" [formControl]="formControls.replyTo" name="reply-to" class="input-form" placeholder="email@example.com">
+          <input type="email" id="reply-to" [formControl]="formControls.replyTo" name="reply-to" class="input-form" [placeholder]="'footer.form.replyToPlaceholder' | t">
         </div>
         <p class="text-xs sm:text-sm font-medium text-red-600 py-1 px-0.5" *ngIf="formControls.replyTo.invalid">{{getErrorMsg(formControls.replyTo, 'replyTo')}}</p>
       </div>
 
       <!-- Message -->
       <div class="flex flex-col form-field">
-        <label for="message" class="text-color-dim">Message<sup>*</sup></label>
+        <label for="message" class="text-color-dim">{{ 'footer.form.message' | t }}<sup>*</sup></label>
         <div class="input-form-wrapper">
-          <textarea id="message" [formControl]="formControls.message" name="message" class="input-form" required [attr.maxlength]="controlBounds.message.maxLength" placeholder="Hi, I saw your webpage and..."></textarea>
+          <textarea id="message" [formControl]="formControls.message" name="message" class="input-form" required [attr.maxlength]="controlBounds.message.maxLength" [placeholder]="'footer.form.messagePlaceholder' | t"></textarea>
         </div>
         <p class="text-xs sm:text-sm font-medium text-red-600 py-1 px-0.5" *ngIf="formControls.message.invalid">{{getErrorMsg(formControls.message, 'message')}}</p>
       </div>
@@ -73,10 +73,10 @@
               <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
           </div>
-          <span *ngIf="formDataStatus === 'IDLE' || formDataStatus === 'ERROR'">Submit</span>
+          <span *ngIf="formDataStatus === 'IDLE' || formDataStatus === 'ERROR'">{{ 'footer.form.submit' | t }}</span>
         </button>
-        <p class="text-center text-red-600 font-medium" *ngIf="formDataStatus === 'ERROR'">Sorry! There was an error, please report it. Details are in console</p>
-        <p class="text-center text-green-600 font-medium" *ngIf="formDataStatus === 'SENT'">Your message was sent successfully</p>
+        <p class="text-center text-red-600 font-medium" *ngIf="formDataStatus === 'ERROR'">{{ 'footer.form.error' | t }}</p>
+        <p class="text-center text-green-600 font-medium" *ngIf="formDataStatus === 'SENT'">{{ 'footer.form.sent' | t }}</p>
       </div>
 
       <!-- honeypot -->
@@ -87,13 +87,18 @@
       </p>
     </form>
   </div>
-  <p class="text-center sans-serif">
-    This site <span class="font-medium">doesn't use cookies</span> and <span class="font-medium">doesn't track you</span><br/>
-    I believe in freedom and don't like surveillance<br/>
-    Please <span class="font-bold">don't misuse the contact form</span>, otherwise I'd be forced to add reCAPTCHA (which tracks and collects information about you)<br/>
+  <p class="text-center sans-serif w-full">
+    {{ 'footer.privacy.line1Start' | t }} <span class="font-medium">{{ 'footer.privacy.noCookies' | t }}</span> {{ 'footer.privacy.and' | t }} <span class="font-medium">{{ 'footer.privacy.noTrack' | t }}</span><br/>
+    {{ 'footer.privacy.line2' | t }}<br/>
+    {{ 'footer.privacy.line3Start' | t }} <span class="font-bold">{{ 'footer.privacy.dontMisuse' | t }}</span>{{ 'footer.privacy.line3End' | t }}<br/>
   </p>
 </footer>
-<p class="bg-white dark:bg-black text-color w-full text-center p-2">Copyright &copy; 2020-2026. Benjamín Guzmán</p>
+<div class="relative flex items-center justify-center bg-white dark:bg-black text-color w-full py-2 px-16">
+  <p class="text-center">{{ 'footer.copyright' | t }}</p>
+  <div class="absolute right-3 md:right-6 top-1/2 -translate-y-1/2 z-20">
+    <app-language-selector [dropUp]="true"></app-language-selector>
+  </div>
+</div>
 
 <!-- Form for the netlify bot -->
 <form class="hidden" data-netlify="true" netlify-honeypot="honey" name="contact" method="POST">

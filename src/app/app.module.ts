@@ -21,10 +21,13 @@ import {NgOptimizedImage} from "@angular/common";
 import {PapersComponent} from './papers/papers.component';
 import {PaperComponent} from './papers/paper/paper.component';
 import {TechIconComponent} from './shared/tech-icon/tech-icon.component';
+import {LanguageSelectorComponent} from './shared/language-selector/language-selector.component';
+import {TranslatePipe} from './i18n/translate.pipe';
 
 SwiperCore.use([Navigation, Lazy]);
 
 import {ExperienceComponent} from './experience/experience.component';
+import {OpenSourceComponent} from './open-source/open-source.component';
 
 @NgModule({
   declarations: [
@@ -40,8 +43,11 @@ import {ExperienceComponent} from './experience/experience.component';
     PapersComponent,
     PaperComponent,
     TechIconComponent,
+    LanguageSelectorComponent,
+    TranslatePipe,
     MatrixAnimationComponent,
-    ExperienceComponent
+    ExperienceComponent,
+    OpenSourceComponent
   ],
     imports: [
         BrowserModule.withServerTransition({appId: 'serverApp'}),

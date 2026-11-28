@@ -1,8 +1,9 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit} from '@angular/core';
 import {UntypedFormControl, UntypedFormGroup, Validators} from "@angular/forms";
 import {HttpClient, HttpParams} from "@angular/common/http";
-import {firstValueFrom} from "rxjs";
+import {firstValueFrom, Subscription} from "rxjs";
 import {environment} from "../../environments/environment";
+import {I18nService} from "../i18n/i18n.service";
 
 @Component({
   selector: 'app-footer',
@@ -10,7 +11,8 @@ import {environment} from "../../environments/environment";
   styleUrls: ['./footer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class FooterComponent implements OnInit {
+export class FooterComponent implements OnInit, OnDestroy {
+  private langSubscription: Subscription;
   public formGroup: UntypedFormGroup;
   public formControls: {
     name: UntypedFormControl,
@@ -36,7 +38,11 @@ export class FooterComponent implements OnInit {
 
   public formDataStatus: FormDataStatus = FormDataStatus.IDLE;
 
-  constructor(private changeDetectorRef: ChangeDetectorRef, private http: HttpClient) {
+  constructor(
+    private changeDetectorRef: ChangeDetectorRef,
+    private http: HttpClient,
+    private i18n: I18nService
+  ) {
     this.formControls = {
       name: new UntypedFormControl(null, [
         Validators.required,
@@ -57,9 +63,14 @@ export class FooterComponent implements OnInit {
     };
 
     this.formGroup = new UntypedFormGroup(this.formControls);
+    this.langSubscription = this.i18n.lang$.subscribe(() => this.changeDetectorRef.markForCheck());
   }
 
   ngOnInit(): void {
+  }
+
+  ngOnDestroy(): void {
+    this.langSubscription.unsubscribe();
   }
 
   public getErrorMsg(control: UntypedFormControl, controlName: keyof ControlConfig): string {
@@ -67,19 +78,19 @@ export class FooterComponent implements OnInit {
       return '';
 
     if (control.hasError('required'))
-      return "This field is required";
+      return this.i18n.t('footer.form.required');
 
     if (control.hasError('minlength'))
-      return `Minimum length is ${this.controlBounds[controlName].minLength}`;
+      return this.i18n.t('footer.form.minLength', {min: this.controlBounds[controlName].minLength});
 
     if (control.hasError('maxlength'))
-      return `Maximum length is ${this.controlBounds[controlName].maxLength}`;
+      return this.i18n.t('footer.form.maxLength', {max: this.controlBounds[controlName].maxLength});
 
     if (control.hasError('email'))
-      return "Must be an email";
+      return this.i18n.t('footer.form.invalidEmail');
 
     console.log("I made a mistake. Requested form control error message for", control, "and controlName", controlName);
-    return "I made a mistake while programming. Please report. Details are in console";
+    return this.i18n.t('footer.form.unknownError');
   }
 
   public async onSubmit() {

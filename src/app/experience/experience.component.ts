@@ -27,8 +27,8 @@ export class ExperienceComponent implements OnInit {
   public roles: ExperienceRole[] = [
     {
       title: 'Software Development Engineer II (L5)',
-      company: 'Audible, an Amazon company',
-      date: 'May 2025 - Now',
+      company: 'experience.role.audibleSde2.company',
+      date: 'experience.role.audibleSde2.date',
       points: [
         'Designed and implemented automated integration, E2E and canary tests that allowed three service pipelines to be full CI/CD, requiring no manual intervention and reducing ~24 hours of on-call work per month.',
         'Accelerated development and troubleshooting for a legacy service by enabling local execution and remote debugging, thus reducing the dependency on shared staging servers.',
@@ -38,8 +38,8 @@ export class ExperienceComponent implements OnInit {
     },
     {
       title: 'Software Development Engineer II (L5)',
-      company: 'Lab126, an Amazon company',
-      date: 'Feb 2024 - Apr 2025',
+      company: 'experience.role.lab126.company',
+      date: 'experience.role.lab126.date',
       points: [
         'Designed and implemented the engine for serializing the OS-level UI hierarchy into XML and resolving xpath queries, as well as the remote screen capture functionality on Vega OS. This enabled Appium Inspector integration, and it drove a ~3x increase in adoption of the VegaOS automation toolkit.',
         'Designed and implemented tool to sideload native Vega OS libraries. This allowed some features and bug fixes to be delivered to customers in matter of hours, instead of weeks compared to the monolithic OS build and deliver process.',
@@ -50,8 +50,8 @@ export class ExperienceComponent implements OnInit {
     },
     {
       title: 'Support Engineer IV (L5)',
-      company: 'Audible, an Amazon company',
-      date: 'Jun 2023 - Jan 2024',
+      company: 'experience.role.audibleSe4.company',
+      date: 'experience.role.audibleSe4.date',
       points: [
         'Designed and implemented tests that eliminated the need for manual intervention on pipelines that promoted OS patches.',
         'Developed self-compiling, self-disposing agent to automate log analysis with no residual footprint, reducing task time from ~30 min to ~1 min per engineer.',
@@ -62,7 +62,7 @@ export class ExperienceComponent implements OnInit {
     {
       title: 'Software Development Engineer',
       company: 'Hexaware Technologies',
-      date: 'Jan 2023 - Jul 2023',
+      date: 'experience.role.hexawareSde.date',
       points: [
         'Maintenance, discovery, and fixing of bugs and vulnerabilities in internal application used to automate tests.',
         'Developed own scripting language to automate tasks in a desktop application, which eliminated the need for manual intervention in regression test suites by ~90%.',
@@ -72,7 +72,7 @@ export class ExperienceComponent implements OnInit {
     {
       title: 'Software Development Engineer in Test',
       company: 'Hexaware Technologies',
-      date: 'Aug 2022 - Jan 2023',
+      date: 'experience.role.hexawareSdet.date',
       points: [
         'Tested web applications using HP LoadRunner tools (VuGen, Controller, Analysis)',
         'Developed internal tools to migrate scripts from LoadRunner to NeoLoad, which reduced migration time from ~40 min to ~5 min, per script.',
@@ -80,9 +80,9 @@ export class ExperienceComponent implements OnInit {
       ]
     },
     {
-      title: 'Frontend Developer (Freelance)',
+      title: 'experience.role.mariachi.title',
       company: 'Transportación Turística El Mariachi Viajero',
-      date: 'Jan 2022 - Jun 2022',
+      date: 'experience.role.mariachi.date',
       points: [
         'Developed webpage to show the trips and tours catalog offered to the general public',
         'Designed and created backend architecture using serverless services',
@@ -91,8 +91,8 @@ export class ExperienceComponent implements OnInit {
     },
     {
       title: 'Software Development Engineer',
-      company: 'Own startup in association with World Boxing Council (WBC)',
-      date: 'Nov 2020 - Dec 2021',
+      company: 'experience.role.wbcStartup.company',
+      date: 'experience.role.wbcStartup.date',
       points: [
         'Designed and developed a web application to improve communication and manage personnel inside and outside WBC',
         'Developed backend with a microservices architecture',
@@ -104,25 +104,25 @@ export class ExperienceComponent implements OnInit {
     {
       title: 'Data Engineer',
       company: 'World Boxing Council (WBC)',
-      date: 'Feb 2020 - Oct 2020',
+      date: 'experience.role.wbcData.date',
       points: [
         'Designed and developed a distributed system to collect and store boxing data from various Internet sources',
         'Transformed and analyzed the collected data to report insights on a dashboard'
       ]
     },
     {
-      title: 'Research intern (Programa Delfín)',
+      title: 'experience.role.delfin2019.title',
       company: 'ITESM',
-      date: 'Jun 2019 - Nov 2019',
+      date: 'experience.role.delfin2019.date',
       points: [
         'Developed a tool to gather information from social media and other sources about crime in Mexico City',
         'Learned about DevOps, microservices, containerization and agile by working on a project to streamline management and allocation of parking spaces inside ITESM'
       ]
     },
     {
-      title: 'Research intern (Programa Delfín)',
+      title: 'experience.role.delfin2018.title',
       company: 'UPIITA - IPN',
-      date: 'Jun 2018 - Aug 2018',
+      date: 'experience.role.delfin2018.date',
       points: [
         'Attended workshops about Machine Learning, Data Mining, and Computer Vision'
       ]

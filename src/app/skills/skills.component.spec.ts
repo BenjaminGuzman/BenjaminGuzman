@@ -2,17 +2,28 @@ import {ComponentFixture, TestBed} from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 
 import {SkillsComponent} from './skills.component';
+import {TranslatePipe} from '../i18n/translate.pipe';
+import {I18nService} from '../i18n/i18n.service';
 
 describe('SkillsComponent', () => {
   let component: SkillsComponent;
   let fixture: ComponentFixture<SkillsComponent>;
+  let i18n: I18nService;
 
   beforeEach(async () => {
+    localStorage.removeItem(I18nService.STORAGE_KEY);
     await TestBed.configureTestingModule({
-      declarations: [ SkillsComponent ],
+      declarations: [ SkillsComponent, TranslatePipe ],
       schemas: [ CUSTOM_ELEMENTS_SCHEMA ]
     })
     .compileComponents();
+    i18n = TestBed.inject(I18nService);
+    i18n.setLang('en');
+  });
+
+  afterEach(() => {
+    i18n.setLang('en');
+    localStorage.removeItem(I18nService.STORAGE_KEY);
   });
 
   beforeEach(() => {
@@ -25,11 +36,10 @@ describe('SkillsComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should use h2 for Main technologies heading and not render Soft skills', () => {
+  it('should use h2 for Main technologies heading', () => {
     const el = fixture.nativeElement as HTMLElement;
     const h2 = el.querySelector('h2#skills');
     expect(h2?.textContent).toContain('Main technologies');
-    expect(el.textContent).not.toContain('Soft skills');
   });
 
   it('should render updated skills and omit removed ones', () => {

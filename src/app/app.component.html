@@ -5,19 +5,19 @@
   <main id="about" class="relative w-full h-screen bg-center bg-cover bg-fixed" #about>
     <div class="absolute w-full h-full bg-black bg-opacity-70"></div>
     <div class="absolute flex flex-col items-center justify-center top-0 bottom-0 left-4 md:left-8 xl:left-16 w-3/5 md:w-2/5 lg:text-lg gap-2 md:gap-4">
-      <div class="flex">👋 I'm&nbsp;<h1 class="font-semibold">Benjamín Guzmán</h1></div>
-      <p class="sans-serif font-bold">Embedded Software Engineer and lifelong learner</p>
+      <div class="flex">{{ 'hero.greeting' | t }}&nbsp;<h1 class="font-semibold">Benjamín Guzmán</h1></div>
+      <p class="sans-serif font-bold">{{ 'hero.subtitle' | t }}</p>
       <p class="text-justify sans-serif">
-        I love <span class="font-medium">computing foundations</span>, <span class="font-medium">OS internals</span>, and solving complex systems engineering problems.
+        {{ 'hero.line1.start' | t }} <span class="font-medium">{{ 'hero.line1.computing' | t }}</span>, <span class="font-medium">{{ 'hero.line1.os' | t }}</span>{{ 'hero.line1.end' | t }}
         <br/>
-        I have 6+ yoe on various projects, and embedded development is what I like the most.
+        {{ 'hero.line2' | t }}
         <br/>
-        I'm more of a <span class="font-medium">tool-agnostic problem solver</span> than a framework implementer or coder.
+        {{ 'hero.line3.start' | t }} <span class="font-medium">{{ 'hero.line3.solver' | t }}</span> {{ 'hero.line3.end' | t }}
       </p>
       <app-social-media></app-social-media>
     </div>
     <button class="absolute bottom-6 text-center mx-auto left-0 right-0"
-            aria-label="Scroll to portfolio"
+            [attr.aria-label]="'hero.scrollDown' | t"
             (click)="scrollDown()">
       <span class="material-icons text-white text-3xl animate-bounce" aria-hidden="true">expand_more</span>
     </button>

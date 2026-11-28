@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppComponent } from './app.component';
 import { NavService } from './nav/nav.service';
+import { TranslatePipe } from './i18n/translate.pipe';
+import { I18nService } from './i18n/i18n.service';
 import { Component } from '@angular/core';
 
 // Mock components to satisfy Angular's view children and template parsing
@@ -42,6 +44,7 @@ describe('AppComponent', () => {
       ],
       declarations: [
         AppComponent,
+        TranslatePipe,
         MockNavComponent,
         MockSocialMediaComponent,
         MockPortfolioComponent,
@@ -55,10 +58,13 @@ describe('AppComponent', () => {
         { provide: NavService, useValue: navServiceSpy }
       ]
     }).compileComponents();
+
+    TestBed.inject(I18nService).setLang('en', false);
   });
 
   afterEach(() => {
     sessionStorage.removeItem(AppComponent.MATRIX_SHOWN_KEY);
+    localStorage.removeItem(I18nService.STORAGE_KEY);
   });
 
   it('should create the app', () => {
